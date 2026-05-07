@@ -2,9 +2,12 @@ import { mergeConfig } from 'vite';
 import baseConfig from './vite.config.common';
 
 export default mergeConfig(baseConfig, {
-  mode: 'production',
   build: {
-    targets: 'es2015',
+    chunkSizeWarningLimit: 2000,
+    commonjsOptions: {
+      transformMixedEsModules: true, // 处理混合使用 ESM 和 CommonJS 的情况
+    },
+    reportCompressedSize: false,
     rollupOptions: {
       output: {
         chunkFileNames: 'static/js/[name]-[hash].js', // 代码分割导致的额外的构建产物的文件名
@@ -28,16 +31,13 @@ export default mergeConfig(baseConfig, {
         },
       },
     },
+    targets: 'es2015',
     terserOptions: {
       format: {
         comments: false, // 移除所有注释
       },
     },
-    reportCompressedSize: false,
-    chunkSizeWarningLimit: 2000,
-    commonjsOptions: {
-      transformMixedEsModules: true, // 处理混合使用 ESM 和 CommonJS 的情况
-    },
   },
+  mode: 'production',
   plugins: [],
 });

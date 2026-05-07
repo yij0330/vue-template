@@ -1,10 +1,52 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["eslint", "typescript", "unicorn", "oxc", "vue", "vitest"],
+  "plugins": ["eslint", "typescript", "unicorn", "oxc"],
   "env": {
-    "browser": true
+    "browser": true,
+    "node": true,
+    "es2024": true
   },
   "categories": {
-    "correctness": "error"
+    "correctness": "error",
+    "suspicious": "error",
+    "style": "warn",
+    "perf": "warn"
+  },
+  "rules": {
+    "no-console": "warn",
+    "no-debugger": "error",
+    "no-empty": "error",
+    "no-eval": "error",
+    "no-var": "error",
+    "prefer-const": "error",
+    "prefer-template": "warn",
+    "eqeqeq": "error",
+    "default-case": "warn",
+    "no-alert": "warn",
+    "no-duplicate-imports": "error",
+    "no-self-compare": "error",
+    "no-throw-literal": "error",
+    "no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
+    "no-implicit-coercion": "warn",
+    "no-param-reassign": "warn",
+    "require-await": "warn",
+    "typescript/no-explicit-any": "warn",
+    "typescript/no-unnecessary-type-assertion": "warn",
+    "typescript/prefer-as-const": "error",
+    "typescript/prefer-function-type": "warn",
+    "typescript/no-non-null-assertion": "warn",
+    "unicorn/filename-case": [
+      "warn",
+      {
+        "cases": {
+          "kebabCase": true,
+          "pascalCase": true
+        }
+      }
+    ],
+    "unicorn/no-array-for-each": "warn",
+    "unicorn/prefer-ternary": "warn",
+    "unicorn/prefer-query-selector": "warn",
+    "oxc/no-optional-chaining": "off"
   }
 }

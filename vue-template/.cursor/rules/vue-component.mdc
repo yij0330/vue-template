@@ -1,0 +1,154 @@
+---
+description: Vue 组件规范 — script setup ts + style scoped less
+globs: src/**/*.vue
+---
+
+# Vue 组件规范
+
+## `<script setup lang="ts">` 必须使用 TypeScript
+
+所有 Vue 组件的 `<script>` 标签必须使用 `<script setup lang="ts">`，禁止使用选项式 API 或非 TypeScript 写法。
+
+```vue
+<!-- ✅ 正确 -->
+<script setup lang="ts">
+import { ref } from 'vue'
+const count = ref(0)
+</script>
+
+<!-- ❌ 禁止：未使用 setup 语法 -->
+<script lang="ts">
+export default { setup() { ... } }
+</script>
+
+<!-- ❌ 禁止：未使用 TypeScript -->
+<script setup>
+import { ref } from 'vue'
+</script>
+```
+
+## Vue 宏命令顺序
+
+组件内 `defineOptions` / `defineProps` / `defineEmits` / `defineSlots` 必须按以下固定顺序书写：
+
+```vue
+<script setup lang="ts">
+// 1. 组件选项
+defineOptions({ name: 'ComponentName' })
+
+// 2. Props 定义（类型推断方式）
+defineProps<{
+  title: string
+  visible?: boolean
+}>()
+
+// 3. Emits 定义（类型推断方式）
+defineEmits<{
+  'update:visible': [value: boolean]
+  close: []
+}>()
+
+// 4. Slots 定义（需要时）
+defineSlots<{
+  default?: (props: {}) => any
+}>()
+
+// 5. 局部状态
+const count = ref(0)
+</script>
+```
+
+## `<style scoped lang="less">` 必须使用 scoped + Less
+
+所有 Vue 组件的 `<style>` 标签必须使用 `<style scoped lang="less">`，禁止未使用 scoped 或无预处理器。
+
+```vue
+<!-- ✅ 正确 -->
+<style scoped lang="less">
+@import './variables.less';
+
+.container {
+  display: flex;
+
+  .item {
+    color: @primary-color;
+  }
+}
+</style>
+
+<!-- ❌ 禁止：未使用 scoped -->
+<style lang="less">
+.container {
+  ...;
+}
+</style>
+
+<!-- ❌ 禁止：未使用预处理器 -->
+<style scoped>
+.container { ... }
+</style>
+
+<!-- ❌ 禁止：同时使用多个 style 块 -->
+<style scoped lang="less">
+...
+</style>
+<style scoped lang="less">
+...
+</style>
+```
+
+## 组件名必须是 PascalCase 多单词
+
+```vue
+<!-- ✅ 正确：UserProfile.vue -->
+<script setup lang="ts">
+defineOptions({ name: 'UserProfile' })
+</script>
+
+<!-- ❌ 禁止：Profile.vue（单单词） -->
+<!-- ❌ 禁止：user-profile（文件名为 kebab-case 但组件名不用） -->
+```
+
+## Props 和 Emits 必须使用类型推断
+
+```vue
+<!-- ✅ 正确：类型推断 -->
+<script setup lang="ts">
+defineProps<{
+  title: string
+}>()
+defineEmits<{
+  close: []
+}>()
+</script>
+
+<!-- ❌ 禁止：运行时声明 -->
+<script setup lang="ts">
+defineProps({ title: { type: String, required: true } })
+defineEmits(['close'])
+</script>
+```
+
+## 模板中组件名必须 PascalCase
+
+```vue
+<template>
+  <!-- ✅ 正确 -->
+  <UserProfile :user="user" @close="onClose" />
+
+  <!-- ❌ 禁止 -->
+  <user-profile :user="user" @close="onClose" />
+</template>
+```
+
+## 禁止内联样式
+
+```vue
+<template>
+  <!-- ✅ 正确：使用 class -->
+  <div class="card">...</div>
+
+  <!-- ❌ 禁止：内联 style -->
+  <div style="color: red; padding: 16px">...</div>
+</template>
+```
